@@ -5,4 +5,6 @@
     <string name="speed_title">Playback speed</string>
     <string name="speed_normal">Normal</string>
     <string name="reconnecting">Connection lost, reconnecting…</string>
+    <string name="sec_audio">Audio</string>
+    <string name="sec_subs">Subtitles</string>
 </resources>
