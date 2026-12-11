@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn_speed">السرعة</string>
+    <string name="btn_pip">نافذة صغيرة</string>
+    <string name="speed_title">سرعة التشغيل</string>
+    <string name="speed_normal">عادية</string>
+    <string name="reconnecting">انقطع الاتصال، جارٍ إعادة المحاولة…</string>
+</resources>
