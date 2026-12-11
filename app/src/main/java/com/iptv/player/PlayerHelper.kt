@@ -1,5 +1,6 @@
 package com.iptv.player
 import android.view.View
+import android.widget.Toast
 import androidx.media3.common.*
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
@@ -20,9 +21,22 @@ fun initializePlayer(a: PlayerActivity) {
     val pos = a.intent.getLongExtra("START_POS", 0L).takeIf { it > 0 } ?: a.prefs.getLong(posKey(a), 0L); if (pos > 0) exo.seekTo(pos)
     exo.prepare(); exo.playWhenReady = true
     exo.addListener(object : Player.Listener {
-        override fun onPlayerError(error: PlaybackException) { showError(a, a.getString(R.string.video_fail, error.errorCodeName)) }
+        override fun onPlayerError(error: PlaybackException) {
+            val net = error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED || error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT || error.errorCode == PlaybackException.ERROR_CODE_IO_UNSPECIFIED
+            if (net && a.retries < 3 && a.player === exo) {
+                a.retries++
+                val pos = exo.currentPosition
+                a.binding.progressBar.visibility = View.VISIBLE
+                Toast.makeText(a, a.getString(R.string.reconnecting), Toast.LENGTH_SHORT).show()
+                a.binding.playerView.postDelayed({
+                    if (a.player === exo && !a.isFinishing && !a.isDestroyed) { exo.setMediaItem(MediaItem.fromUri(a.streamUrl), pos); exo.prepare(); exo.playWhenReady = true }
+                }, 2000L * a.retries)
+                return
+            }
+            showError(a, a.getString(R.string.video_fail, error.errorCodeName))
+        }
         override fun onPlaybackStateChanged(s: Int) {
-            when (s) { Player.STATE_BUFFERING -> a.binding.progressBar.visibility = View.VISIBLE; Player.STATE_READY -> a.binding.progressBar.visibility = View.GONE
+            when (s) { Player.STATE_BUFFERING -> a.binding.progressBar.visibility = View.VISIBLE; Player.STATE_READY -> { a.binding.progressBar.visibility = View.GONE; a.retries = 0 }
                 Player.STATE_ENDED -> { val d = exo.duration; a.watch?.let { if (d > 0) wsSave(a, it.copy(pos = d, dur = d, ts = System.currentTimeMillis())) }; a.prefs.edit().remove(posKey(a)).apply(); if (!playNextEpisode(a)) a.finish() } else -> {} }
         }
     })
