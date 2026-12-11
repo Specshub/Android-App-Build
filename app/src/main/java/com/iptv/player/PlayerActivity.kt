@@ -1,5 +1,7 @@
 package com.iptv.player
 import android.content.Context
+import android.content.res.Configuration
+import android.view.View
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
@@ -14,7 +16,7 @@ class PlayerActivity : AppCompatActivity() {
         const val EXTRA_THUMBNAIL = "extra_thumbnail"
     }
     lateinit var binding: ActivityPlayerBinding
-    var player: ExoPlayer? = null; var streamUrl = ""; var streamTitle = ""; var ratioIdx = 0; var watch: WEntry? = null; var nextEntry: WEntry? = null
+    var player: ExoPlayer? = null; var streamUrl = ""; var streamTitle = ""; var ratioIdx = 0; var watch: WEntry? = null; var nextEntry: WEntry? = null; var retries = 0; var inPip = false
     val prefs by lazy { getSharedPreferences("IPTV_PREFS", Context.MODE_PRIVATE) }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,6 +26,13 @@ class PlayerActivity : AppCompatActivity() {
         watch = entryFromJson(intent.getStringExtra("W_JSON"))
         binding.tvTitle.text = streamTitle
         setupPlayerUi(this); initializePlayer(this); prefetchNext(this)
+    }
+    override fun onUserLeaveHint() { super.onUserLeaveHint(); if (player?.isPlaying == true) enterPip(this) }
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        inPip = isInPictureInPictureMode
+        binding.playerView.useController = !isInPictureInPictureMode
+        if (isInPictureInPictureMode) binding.topBar.visibility = View.GONE
     }
     override fun onStop() { super.onStop(); savePosition(this); player?.pause() }
     override fun onDestroy() { releasePlayer(this); super.onDestroy() }
