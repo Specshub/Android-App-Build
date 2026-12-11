@@ -12,7 +12,7 @@ fun showTracks(a: PlayerActivity) {
     val names = mutableListOf<String>(); val acts = mutableListOf<() -> Unit>()
     for (g in groups) for (i in 0 until g.length) {
         val f = g.getTrackFormat(i); val lang = f.language?.takeIf { it != "und" }?.let { Locale(it).displayLanguage }
-        names.add(a.getString(if (g.type == C.TRACK_TYPE_AUDIO) R.string.track_audio else R.string.track_sub) + (f.label ?: lang ?: a.getString(R.string.track_n, i + 1)))
+        names.add((if (g.isTrackSelected(i)) "\u2713 " else "") + a.getString(if (g.type == C.TRACK_TYPE_AUDIO) R.string.track_audio else R.string.track_sub) + (f.label ?: lang ?: a.getString(R.string.track_n, i + 1)))
         acts.add { p.trackSelectionParameters = p.trackSelectionParameters.buildUpon().setTrackTypeDisabled(g.type, false).setOverrideForType(TrackSelectionOverride(g.mediaTrackGroup, i)).build() }
     }
     names.add(a.getString(R.string.sub_off)); acts.add { p.trackSelectionParameters = p.trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build() }
