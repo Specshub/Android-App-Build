@@ -8,6 +8,8 @@ fun setupPlayerUi(a: PlayerActivity) {
     val modes = listOf(AspectRatioFrameLayout.RESIZE_MODE_FIT, AspectRatioFrameLayout.RESIZE_MODE_FILL, AspectRatioFrameLayout.RESIZE_MODE_ZOOM)
     a.binding.playerView.setControllerShowTimeoutMs(3000); a.binding.playerView.setControllerVisibilityListener(PlayerView.ControllerVisibilityListener { v -> a.binding.topBar.visibility = v })
     a.binding.btnBack.setOnClickListener { a.finish() }; a.binding.btnTracks.setOnClickListener { showTracks(a) }
+    a.binding.btnSpeed.setOnClickListener { showSpeed(a) }
+    if (pipSupported(a)) a.binding.btnPip.setOnClickListener { enterPip(a) } else a.binding.btnPip.visibility = View.GONE
     a.binding.btnAspectRatio.setOnClickListener {
         a.ratioIdx = (a.ratioIdx + 1) % modes.size; a.binding.playerView.resizeMode = modes[a.ratioIdx]
         Toast.makeText(a, a.getString(R.string.screen_mode, a.getString(listOf(R.string.sm_fit, R.string.sm_stretch, R.string.sm_zoom)[a.ratioIdx])), Toast.LENGTH_SHORT).show()
