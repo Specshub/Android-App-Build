@@ -10,6 +10,7 @@ import androidx.core.view.WindowInsetsCompat
 class AurumApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        AppCfg.load(this)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(a: Activity) { fitSystemBars(a) }
             override fun onActivityCreated(a: Activity, s: Bundle?) {}
