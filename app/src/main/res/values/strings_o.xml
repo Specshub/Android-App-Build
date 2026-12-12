@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x_os_search">Search subtitles online</string>
+    <string name="x_os_query">Movie or episode name</string>
+    <string name="x_os_lang">Subtitle language</string>
+    <string name="x_os_results">Subtitles found</string>
+    <string name="x_os_searching">Searching…</string>
+    <string name="x_os_downloading">Downloading subtitle…</string>
+    <string name="x_os_loaded">Subtitle loaded</string>
+    <string name="x_os_none">No subtitles found</string>
+    <string name="x_os_error">Could not reach the subtitle service</string>
+    <string name="x_os_fail">The subtitle service returned an error</string>
+    <string name="x_os_quota">Daily subtitle download limit reached, try again later</string>
+    <string name="x_os_delay_title">Subtitle delay: %1$s s</string>
+    <string name="x_os_delay">Subtitle delay: %1$s s</string>
+    <string name="x_os_earlier">Show earlier (−0.5 s)</string>
+    <string name="x_os_later">Show later (+0.5 s)</string>
+    <string name="x_os_reset">Reset delay</string>
+    <string name="x_sec_boost">Volume boost</string>
+    <string name="x_boost_off">Off</string>
+    <string name="x_boost_low">Low (+4 dB)</string>
+    <string name="x_boost_mid">Medium (+8 dB)</string>
+    <string name="x_boost_high">High (+12 dB)</string>
+    <string name="x_sec_audio">Audio</string>
+    <string name="x_boost_label">Volume boost</string>
+    <string name="x_dec_label">Software decoder (FFmpeg)</string>
+    <string name="x_dec_auto">Auto (when available)</string>
+    <string name="x_dec_off">Off</string>
+    <string name="x_dec_na">not included in this build</string>
+</resources>
