@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x_nav_multi">تعدد الشاشات</string>
+    <string name="x_guide_row">دليل البرامج</string>
+    <string name="x_guide_full">الدليل الكامل (كل القنوات)</string>
+    <string name="x_guide_hint">OK على برنامج: تشغيل مباشر، أو مشاهدة برنامج فائت، أو ضبط تنبيه</string>
+    <string name="x_catchup">إعادة المشاهدة (برامج فائتة)</string>
+    <string name="x_upcoming">الآن والقادم</string>
+    <string name="x_no_archive">هذا البرنامج غير متاح للإعادة</string>
+    <string name="x_rem_on">تم ضبط التنبيه (قبل 5 دقائق)</string>
+    <string name="x_rem_off">تم إلغاء التنبيه</string>
+    <string name="x_rem_channel">تنبيهات البرامج</string>
+    <string name="x_rem_soon">يبدأ بعد دقائق</string>
+    <string name="x_rem_watch">مشاهدة الآن</string>
+    <string name="x_mv_hint">اضغط OK لاختيار قناة</string>
+    <string name="x_mv_pick">اختر قناة</string>
+    <string name="x_mv_loading">جارٍ التحميل...</string>
+    <string name="x_mv_change">تغيير القناة</string>
+    <string name="x_mv_close">إغلاق هذه الشاشة</string>
+    <string name="x_mv_l2">شاشتان</string>
+    <string name="x_mv_l4">4 شاشات</string>
+</resources>
