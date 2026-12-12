@@ -9,7 +9,7 @@ import org.json.JSONObject
 import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
 
-private val fullClient = OkHttpClient.Builder().connectTimeout(8, TimeUnit.SECONDS).readTimeout(12, TimeUnit.SECONDS).build()
+private val fullClient = OkHttpClient.Builder().dns(com.iptv.player.data.api.NetDns).connectTimeout(8, TimeUnit.SECONDS).readTimeout(12, TimeUnit.SECONDS).build()
 private fun decFull(s: String): String = try { if (s.length % 4 == 0 && s.matches(Regex("[A-Za-z0-9+/=]+"))) String(Base64.decode(s, Base64.DEFAULT), Charsets.UTF_8).ifBlank { s } else s } catch (e: Exception) { s }
 
 suspend fun fetchEpgFull(c: LoginCredentials, id: Int): List<EpgItem> = withContext(Dispatchers.IO) {
@@ -21,7 +21,7 @@ suspend fun fetchEpgFull(c: LoginCredentials, id: Int): List<EpgItem> = withCont
             val o = arr.getJSONObject(i)
             val e = o.optString("stop_timestamp").toLongOrNull() ?: 0L
             val s = o.optString("start_timestamp").toLongOrNull() ?: 0L
-            if (e > 0 && s > 0) EpgItem(decFull(o.optString("title")), s, e) else null
+            if (e > 0 && s > 0) EpgItem(decFull(o.optString("title")), s + AppCfg.epgOffsetH * 3600L, e + AppCfg.epgOffsetH * 3600L) else null
         }.sortedBy { it.start }
     } catch (e: Exception) { emptyList() }
 }
