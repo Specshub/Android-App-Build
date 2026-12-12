@@ -14,9 +14,9 @@ fun initializePlayer(a: PlayerActivity) {
     if (a.streamUrl.isEmpty()) { showError(a, a.getString(R.string.link_missing)); return }
     val ds = mediaDataSource(15000, 20000)
     val lc = DefaultLoadControl.Builder().setBufferDurationsMs(30000, 120000, 1500, 3000).build()
-    val rf = DefaultRenderersFactory(a).setEnableDecoderFallback(true)
-    val exo = ExoPlayer.Builder(a, rf).setLoadControl(lc).setMediaSourceFactory(DefaultMediaSourceFactory(ds)).build()
-    a.player = exo; a.binding.playerView.player = exo; attachPlayerPrefs(exo, a.binding.playerView)
+    val rf = Decoders.factory(a)
+    val exo = ExoPlayer.Builder(a, rf).setLoadControl(lc).setMediaSourceFactory(DefaultMediaSourceFactory(androidx.media3.datasource.DefaultDataSource.Factory(a, ds))).build()
+    a.player = exo; a.binding.playerView.player = exo; attachPlayerPrefs(exo, a.binding.playerView); Boost.attach(a, exo)
     exo.setMediaItem(MediaItem.fromUri(a.streamUrl))
     val pos = a.intent.getLongExtra("START_POS", 0L).takeIf { it > 0 } ?: a.prefs.getLong(posKey(a), 0L); if (pos > 0) exo.seekTo(pos)
     exo.prepare(); exo.playWhenReady = true
