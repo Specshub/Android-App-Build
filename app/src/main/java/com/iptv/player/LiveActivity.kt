@@ -13,8 +13,10 @@ class LiveActivity : AppCompatActivity() {
     lateinit var b: ActivityLiveBinding; lateinit var catAdapter: RowAdapter; lateinit var chAdapter: RowAdapter
     val vm: MainViewModel by viewModels()
     var player: ExoPlayer? = null; var url: String? = null; var current: LiveStream? = null; var altTried = false
+    var prev: LiveStream? = null; val digits = StringBuilder()
     var streams: List<LiveStream> = emptyList(); var shown: List<LiveStream> = emptyList(); var catsLoaded = false
     val handler = Handler(Looper.getMainLooper()); val hideNow = Runnable { b.tvNow.visibility = View.GONE }
+    val digitsRun = Runnable { commitDigits(this) }
     val epgCache = HashMap<Int, List<EpgItem>>(); val hideEpg = Runnable { b.epgBar.visibility = View.GONE }
     var allLive: List<LiveStream>? = null; var loadingAll = false; var videoRatio = 0f; var retries = 0; val portrait by lazy { resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT }
     val prefs by lazy { getSharedPreferences("IPTV_PREFS", Context.MODE_PRIVATE) }
@@ -26,7 +28,7 @@ class LiveActivity : AppCompatActivity() {
         setupLive(this); setupTouch(this); observeLive(this); b.progress.visibility = View.VISIBLE; vm.loadLiveCategories()
     }
     override fun onStart() { super.onStart(); initPlayer(this); url?.let { startUrl(this, it) } }
-    override fun onStop() { super.onStop(); releasePlayer(this) }
+    override fun onStop() { super.onStop(); digits.setLength(0); releasePlayer(this) }
     override fun onDestroy() { handler.removeCallbacksAndMessages(null); super.onDestroy() }
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean = if (handleLiveKey(this, keyCode)) true else super.onKeyDown(keyCode, event)
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean = if (handleLiveKey(this, keyCode, event?.repeatCount ?: 0)) true else super.onKeyDown(keyCode, event)
 }
