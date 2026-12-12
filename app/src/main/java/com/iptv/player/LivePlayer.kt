@@ -12,7 +12,7 @@ import com.iptv.player.data.model.LiveStream
 fun initPlayer(a: LiveActivity) {
     val ds = mediaDataSource(15000, 15000)
     val lc = DefaultLoadControl.Builder().setBufferDurationsMs(15000, 50000, 1000, 2500).build()
-    val rf = DefaultRenderersFactory(a).setEnableDecoderFallback(true)
+    val rf = Decoders.factory(a)
     val exo = ExoPlayer.Builder(a, rf).setLoadControl(lc).setMediaSourceFactory(DefaultMediaSourceFactory(ds)).build()
     // Stall watchdog: if a live channel stays in "buffering" for 7 s, silently re-prepare it (up to 2 times), then fall back to the normal error path.
     var stall = 0
@@ -37,7 +37,7 @@ fun initPlayer(a: LiveActivity) {
         override fun onVideoSizeChanged(v: VideoSize) { a.videoRatio = if (v.height > 0) v.width * v.pixelWidthHeightRatio / v.height else 0f; applyVideoMode(a) }
     })
     applyVideoMode(a)
-    a.player = exo; a.b.playerView.player = exo; attachPlayerPrefs(exo, a.b.playerView)
+    a.player = exo; a.b.playerView.player = exo; attachPlayerPrefs(exo, a.b.playerView); Boost.attach(a, exo)
 }
 fun releasePlayer(a: LiveActivity) { a.handler.removeCallbacksAndMessages(null); a.b.playerView.player = null; a.player?.release(); a.player = null }
 fun startUrl(a: LiveActivity, u: String) { a.url = u; a.b.progress.visibility = View.VISIBLE; a.player?.let { it.setMediaItem(MediaItem.fromUri(u)); it.prepare(); it.playWhenReady = true } }
