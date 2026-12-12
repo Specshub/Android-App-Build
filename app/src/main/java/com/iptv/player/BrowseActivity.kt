@@ -10,6 +10,8 @@ class BrowseActivity : AppCompatActivity() {
     val vm: MainViewModel by viewModels()
     lateinit var kind: String
     var items: List<PosterItem> = emptyList(); var pendingSeries: Int? = null; var all: List<PosterItem>? = null; var loadingAll = false; var curCat: String? = null
+    var rawCats: List<Row> = emptyList(); var revealed = false
+    val ctype: String get() = if (kind == "series") "series" else "vod"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         b = ActivityBrowseBinding.inflate(layoutInflater); setContentView(b.root)
