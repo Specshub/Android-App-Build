@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 fun setupBrowse(a: BrowseActivity) {
     val port = a.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
     a.catAdapter = RowAdapter(false, if (port) R.layout.item_chip else R.layout.item_row) { r, _ -> selectBrowseCat(a, r.id) }
+    a.catAdapter.onLong = { r -> browseCatMenu(a, r) }
     a.gridAdapter = PosterAdapter(R.layout.item_grid_poster) { i -> onBrowseItem(a, i) }
     val span = ((a.resources.configuration.screenWidthDp - (if (port) 20 else 250)) / 110).coerceIn(2, 8)
     a.b.rvCats.layoutManager = LinearLayoutManager(a, if (port) LinearLayoutManager.HORIZONTAL else LinearLayoutManager.VERTICAL, false); a.b.rvCats.adapter = a.catAdapter; a.b.rvCats.itemAnimator = null
