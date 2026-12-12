@@ -1,4 +1,5 @@
 package com.iptv.player
+import android.content.Intent
 import android.view.KeyEvent
 import android.view.View
 import android.widget.Toast
@@ -8,7 +9,15 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private fun hhmm(t: Long) = SimpleDateFormat("HH:mm", Locale.US).format(Date(t * 1000))
+object GuideData {
+    @Volatile var channels: List<com.iptv.player.data.model.LiveStream> = emptyList()
+    @Volatile var currentId: Int = -1
+}
+
+private fun fmtT(t: Long): String {
+    val d = Date(t * 1000); val same = SimpleDateFormat("yyyyMMdd", Locale.US).format(d) == SimpleDateFormat("yyyyMMdd", Locale.US).format(Date())
+    return SimpleDateFormat(if (same) "HH:mm" else "dd/MM HH:mm", Locale.US).format(d)
+}
 
 fun digitOf(k: Int): Int = when (k) {
     in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 -> k - KeyEvent.KEYCODE_0
@@ -42,14 +51,33 @@ fun recallLast(a: LiveActivity) {
     playStream(a, p)
 }
 
+fun openGrid(a: LiveActivity) {
+    val c = a.vm.getCredentials() ?: return
+    GuideData.channels = a.shown.ifEmpty { a.streams }
+    GuideData.currentId = a.current?.streamId ?: -1
+    a.startActivity(Intent(a, EpgGridActivity::class.java).putExtra(EXTRA_HOST, c.host).putExtra(EXTRA_USERNAME, c.username).putExtra(EXTRA_PASSWORD, c.password))
+}
+
+// Per-channel guide: catch-up for past programs, reminders for future ones, and a shortcut to the full grid.
 fun showGuide(a: LiveActivity) {
     val s = a.current ?: return
     val c = a.vm.getCredentials() ?: return
     a.lifecycleScope.launch {
         val now = System.currentTimeMillis() / 1000
-        val up = fetchEpgFull(c, s.streamId).filter { it.end > now }.take(30)
-        if (up.isEmpty()) { Toast.makeText(a, a.getString(R.string.epg_none), Toast.LENGTH_SHORT).show(); return@launch }
-        val items = up.map { PanelItem(hhmm(it.start) + "   " + it.title, now >= it.start && now < it.end) { } }
-        showPanel(a, nm(s.name), listOf(PanelSection(null, items)))
+        val all = fetchEpgFull(c, s.streamId)
+        val past = all.filter { it.end <= now && canCatchUp(s, it) }.takeLast(12)
+        val up = all.filter { it.end > now }.take(24)
+        if (past.isEmpty() && up.isEmpty()) { Toast.makeText(a, a.getString(R.string.epg_none), Toast.LENGTH_SHORT).show(); return@launch }
+        val sections = mutableListOf<PanelSection>()
+        sections.add(PanelSection(null, listOf(PanelItem("📅 " + a.getString(R.string.x_guide_full), false) { openGrid(a) })))
+        if (past.isNotEmpty()) sections.add(PanelSection(a.getString(R.string.x_catchup), past.map { p -> PanelItem("↺  " + fmtT(p.start) + "   " + p.title, false) { playCatchUp(a, c, s, p) } }))
+        if (up.isNotEmpty()) sections.add(PanelSection(a.getString(R.string.x_upcoming), up.map { p ->
+            val live = now >= p.start
+            val rem = Reminders.has(a, s.streamId, p.start)
+            PanelItem((if (rem) "⏰ " else "") + fmtT(p.start) + "   " + p.title, live) {
+                if (!live) { val on = Reminders.toggle(a, s, p); Toast.makeText(a, a.getString(if (on) R.string.x_rem_on else R.string.x_rem_off), Toast.LENGTH_SHORT).show() }
+            }
+        }))
+        showPanel(a, nm(s.name), sections)
     }
 }
