@@ -1,4 +1,5 @@
 package com.iptv.player
+import android.app.Activity
 import android.app.Dialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -19,7 +20,7 @@ class PanelSection(val title: String?, val items: List<PanelItem>)
 
 private val GOLD = Color.parseColor("#F5C842")
 
-private fun dp(a: PlayerActivity, v: Int): Int = (v * a.resources.displayMetrics.density).toInt()
+private fun dp(a: Activity, v: Int): Int = (v * a.resources.displayMetrics.density).toInt()
 
 private fun box(fill: Int, radius: Float, strokeColor: Int = 0, strokeWidth: Int = 0): GradientDrawable {
     val g = GradientDrawable()
@@ -30,7 +31,7 @@ private fun box(fill: Int, radius: Float, strokeColor: Int = 0, strokeWidth: Int
     return g
 }
 
-fun showPanel(a: PlayerActivity, title: String, sections: List<PanelSection>) {
+fun showPanel(a: Activity, title: String, sections: List<PanelSection>) {
     val d = Dialog(a)
     d.requestWindowFeature(Window.FEATURE_NO_TITLE)
     val list = LinearLayout(a)
