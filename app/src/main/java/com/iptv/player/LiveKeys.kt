@@ -18,7 +18,8 @@ fun handleLiveKey(a: LiveActivity, k: Int, repeat: Int = 0): Boolean {
     when (k) {
         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER, KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> showOverlay(a)
         KeyEvent.KEYCODE_MENU -> cycleVideoMode(a)
-        KeyEvent.KEYCODE_INFO, KeyEvent.KEYCODE_GUIDE -> showGuide(a)
+        KeyEvent.KEYCODE_INFO -> showGuide(a)
+        KeyEvent.KEYCODE_GUIDE -> openGrid(a)
         KeyEvent.KEYCODE_LAST_CHANNEL -> recallLast(a)
         KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP -> zap(a, -1)
         KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> zap(a, 1)
