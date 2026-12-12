@@ -44,7 +44,7 @@ fun buildAdvancedTab(a: SettingsActivity) {
     }
     fun row(label: Int, value: () -> String, click: (() -> Unit) -> Unit) {
         val t = TextView(a); look(a.b.btnTheme, t)
-        fun upd() { val v = value(); t.text = a.getString(label) + (if (v.isEmpty()) "" else "   \u203A   " + v) }
+        fun upd() { val v = value(); t.text = a.getString(label) + (if (v.isEmpty()) "" else "   ›   " + v) }
         upd(); t.setOnClickListener { click { upd() } }
         val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT); lp.bottomMargin = (6 * dp).toInt()
         col.addView(t, lp)
@@ -84,6 +84,16 @@ fun buildAdvancedTab(a: SettingsActivity) {
     row(R.string.x_epg_off_label, { hoursText(AppCfg.epgOffsetH) }) { refresh ->
         val labels = (-12..12).map { hoursText(it) }
         choose(R.string.x_epg_off_label, labels, AppCfg.epgOffsetH + 12, { i -> AppCfg.epgOffsetH = i - 12; prefs.edit().putInt("EPG_OFF", i - 12).apply() }, refresh)
+    }
+
+    head(R.string.x_sec_audio)
+    val boostNames = strs(R.string.x_boost_off, R.string.x_boost_low, R.string.x_boost_mid, R.string.x_boost_high)
+    row(R.string.x_boost_label, { boostNames[Boost.level(a)] }) { refresh ->
+        choose(R.string.x_boost_label, boostNames, Boost.level(a), { i -> Boost.setLevel(a, i) }, refresh)
+    }
+    val decNames = strs(R.string.x_dec_auto, R.string.x_dec_off)
+    row(R.string.x_dec_label, { decNames[Decoders.mode(a)] + (if (Decoders.available()) "" else "  (" + a.getString(R.string.x_dec_na) + ")") }) { refresh ->
+        choose(R.string.x_dec_label, decNames, Decoders.mode(a), { i -> Decoders.setMode(a, i) }, refresh)
     }
 
     head(R.string.x_sec_subs)
