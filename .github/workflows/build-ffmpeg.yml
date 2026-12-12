@@ -1,18 +1,26 @@
 name: Build-FFmpeg-Decoder
 
 # Builds the official AndroidX Media3 FFmpeg audio decoder extension (tag 1.3.0, same as the app's Media3)
-# against FFmpeg 6.0 in LGPL mode (no GPL / nonfree options) and publishes it as an AAR artifact.
+# against FFmpeg 6.0 in LGPL mode (no GPL / nonfree options), then commits the AAR into the repo (app/libs).
 on:
   workflow_dispatch:
   push:
     branches: [update-101]
     paths: ['.github/workflows/build-ffmpeg.yml']
 
+permissions:
+  contents: write
+
 jobs:
   ffmpeg:
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: update-101
+          path: repo
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -85,3 +93,17 @@ jobs:
         with:
           name: ffmpeg-decoder-aar
           path: out/*
+
+      - name: Commit the AAR and license files into the repo
+        if: github.ref == 'refs/heads/update-101'
+        run: |
+          cd repo
+          mkdir -p app/libs app/src/main/assets/legal
+          cp ../out/decoder_ffmpeg.aar app/libs/decoder_ffmpeg.aar
+          cp ../out/BUILD-INFO.txt app/src/main/assets/legal/ffmpeg-BUILD-INFO.txt
+          cp ../out/COPYING.LGPLv2.1 app/src/main/assets/legal/COPYING.LGPLv2.1
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f app/libs/decoder_ffmpeg.aar app/src/main/assets/legal
+          git commit -m "Add FFmpeg decoder AAR and LGPL notice files" || echo "nothing to commit"
+          git push origin HEAD:update-101
