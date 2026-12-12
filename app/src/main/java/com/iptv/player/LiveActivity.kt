@@ -14,6 +14,7 @@ class LiveActivity : AppCompatActivity() {
     val vm: MainViewModel by viewModels()
     var player: ExoPlayer? = null; var url: String? = null; var current: LiveStream? = null; var altTried = false
     var prev: LiveStream? = null; val digits = StringBuilder()
+    var rawCats: List<Row> = emptyList(); var revealed = false; var curCat = ""
     var streams: List<LiveStream> = emptyList(); var shown: List<LiveStream> = emptyList(); var catsLoaded = false
     val handler = Handler(Looper.getMainLooper()); val hideNow = Runnable { b.tvNow.visibility = View.GONE }
     val digitsRun = Runnable { commitDigits(this) }
