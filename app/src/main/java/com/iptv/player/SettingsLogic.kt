@@ -4,8 +4,10 @@ import android.view.View
 import com.iptv.player.data.local.DeviceManager
 
 fun showPane(a: SettingsActivity, i: Int) {
-    listOf(a.b.paneAccount, a.b.paneGeneral, a.b.panePlayer).forEachIndexed { k, v -> v.visibility = if (k == i) View.VISIBLE else View.GONE }
-    listOf(a.b.tabAccount, a.b.tabGeneral, a.b.tabPlayer).forEachIndexed { k, t -> t.isSelected = k == i }
+    val panes = listOf<View>(a.b.paneAccount, a.b.paneGeneral, a.b.panePlayer) + listOfNotNull(a.extraPane)
+    val tabs = listOf<View>(a.b.tabAccount, a.b.tabGeneral, a.b.tabPlayer) + listOfNotNull(a.extraTab)
+    panes.forEachIndexed { k, v -> v.visibility = if (k == i) View.VISIBLE else View.GONE }
+    tabs.forEachIndexed { k, t -> t.isSelected = k == i }
 }
 fun setupSettings(a: SettingsActivity) {
     val p = a.getSharedPreferences("IPTV_PREFS", Context.MODE_PRIVATE)
@@ -20,5 +22,6 @@ fun setupSettings(a: SettingsActivity) {
     a.b.swFill.isChecked = p.getBoolean("FILL_SCREEN", true); a.b.swFill.setOnCheckedChangeListener { _, on -> p.edit().putBoolean("FILL_SCREEN", on).remove("VIDEO_MODE").apply() }
     a.b.swNext.isChecked = p.getBoolean("AUTO_NEXT", true); a.b.swNext.setOnCheckedChangeListener { _, on -> p.edit().putBoolean("AUTO_NEXT", on).apply() }
     addPrivacyRow(a, R.id.paneGeneral, a.b.btnTheme)
+    buildAdvancedTab(a)
     showPane(a, 0)
 }
