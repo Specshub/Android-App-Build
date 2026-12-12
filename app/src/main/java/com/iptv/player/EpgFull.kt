@@ -21,7 +21,7 @@ suspend fun fetchEpgFull(c: LoginCredentials, id: Int): List<EpgItem> = withCont
             val o = arr.getJSONObject(i)
             val e = o.optString("stop_timestamp").toLongOrNull() ?: 0L
             val s = o.optString("start_timestamp").toLongOrNull() ?: 0L
-            if (e > 0 && s > 0) EpgItem(decFull(o.optString("title")), s + AppCfg.epgOffsetH * 3600L, e + AppCfg.epgOffsetH * 3600L) else null
+            if (e > 0 && s > 0) EpgItem(decFull(o.optString("title")), s + AppCfg.epgOffsetH * 3600L, e + AppCfg.epgOffsetH * 3600L, o.optString("start"), o.optInt("has_archive", 0) == 1) else null
         }.sortedBy { it.start }
     } catch (e: Exception) { emptyList() }
 }
