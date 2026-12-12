@@ -14,7 +14,7 @@ class LiveActivity : AppCompatActivity() {
     val vm: MainViewModel by viewModels()
     var player: ExoPlayer? = null; var url: String? = null; var current: LiveStream? = null; var altTried = false
     var prev: LiveStream? = null; val digits = StringBuilder()
-    var rawCats: List<Row> = emptyList(); var revealed = false; var curCat = ""
+    var rawCats: List<Row> = emptyList(); var revealed = false; var curCat = ""; var goStream = -1
     var streams: List<LiveStream> = emptyList(); var shown: List<LiveStream> = emptyList(); var catsLoaded = false
     val handler = Handler(Looper.getMainLooper()); val hideNow = Runnable { b.tvNow.visibility = View.GONE }
     val digitsRun = Runnable { commitDigits(this) }
@@ -25,6 +25,8 @@ class LiveActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         b = ActivityLiveBinding.inflate(layoutInflater); setContentView(b.root)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); hideSystemBars(this)
+        goStream = intent.getIntExtra("GO_STREAM", -1)
+        if (goStream > 0) prefs.edit().putInt("LAST_LIVE_ID", goStream).putString("LAST_LIVE_CAT", intent.getStringExtra("GO_CAT") ?: "").apply()
         vm.setCredentials(LoginCredentials(intent.getStringExtra(EXTRA_HOST) ?: "", intent.getStringExtra(EXTRA_USERNAME) ?: "", intent.getStringExtra(EXTRA_PASSWORD) ?: ""))
         setupLive(this); setupTouch(this); observeLive(this); b.progress.visibility = View.VISIBLE; vm.loadLiveCategories()
     }
