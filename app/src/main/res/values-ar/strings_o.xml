@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x_os_search">البحث عن ترجمة على الإنترنت</string>
+    <string name="x_os_query">اسم الفيلم أو الحلقة</string>
+    <string name="x_os_lang">لغة الترجمة</string>
+    <string name="x_os_results">الترجمات الموجودة</string>
+    <string name="x_os_searching">جارٍ البحث…</string>
+    <string name="x_os_downloading">جارٍ تنزيل الترجمة…</string>
+    <string name="x_os_loaded">تم تحميل الترجمة</string>
+    <string name="x_os_none">لم يتم العثور على ترجمة</string>
+    <string name="x_os_error">تعذّر الاتصال بخدمة الترجمة</string>
+    <string name="x_os_fail">خدمة الترجمة أعادت خطأ</string>
+    <string name="x_os_quota">بلغت حد تنزيل الترجمات اليومي، جرّب لاحقاً</string>
+    <string name="x_os_delay_title">تأخير الترجمة: %1$s ث</string>
+    <string name="x_os_delay">تأخير الترجمة: %1$s ث</string>
+    <string name="x_os_earlier">إظهارها أبكر (−0.5 ث)</string>
+    <string name="x_os_later">إظهارها أبطأ (+0.5 ث)</string>
+    <string name="x_os_reset">إعادة التأخير للصفر</string>
+    <string name="x_sec_boost">تعزيز الصوت</string>
+    <string name="x_boost_off">إيقاف</string>
+    <string name="x_boost_low">خفيف (+4 ديسيبل)</string>
+    <string name="x_boost_mid">متوسط (+8 ديسيبل)</string>
+    <string name="x_boost_high">عالٍ (+12 ديسيبل)</string>
+    <string name="x_sec_audio">الصوت</string>
+    <string name="x_boost_label">تعزيز الصوت</string>
+    <string name="x_dec_label">فك الترميز البرمجي (FFmpeg)</string>
+    <string name="x_dec_auto">تلقائي (عند توفره)</string>
+    <string name="x_dec_off">إيقاف</string>
+    <string name="x_dec_na">غير مضمّن في هذه النسخة</string>
+</resources>
