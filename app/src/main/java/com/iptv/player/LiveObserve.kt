@@ -10,7 +10,7 @@ fun observeLive(a: LiveActivity) {
             a.rawCats = r.data.map { Row(nm(it.categoryId), nm(it.categoryName)) }
             val rows = liveRows(a); submitLiveCats(a)
             val saved = a.prefs.getString("LAST_LIVE_CAT", null)
-            val first = rows.firstOrNull { it.id != "fav" && it.id != NEWG && it.id != PROT && !it.id.startsWith("g:") }
+            val first = rows.firstOrNull { it.id != "fav" && it.id != GUIDE_ROW && it.id != NEWG && it.id != PROT && !it.id.startsWith("g:") }
             selectLiveCat(a, rows.firstOrNull { it.id == saved }?.id ?: first?.id ?: "fav")
         } else if (r is Resource.Error) liveError(a, r.message)
     }
