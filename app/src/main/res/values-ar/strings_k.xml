@@ -7,4 +7,5 @@
     <string name="reconnecting">انقطع الاتصال، جارٍ إعادة المحاولة…</string>
     <string name="sec_audio">الصوت</string>
     <string name="sec_subs">الترجمة</string>
+    <string name="ch_not_found">القناة %1$s غير موجودة</string>
 </resources>
