@@ -7,10 +7,11 @@ fun observeLive(a: LiveActivity) {
     a.vm.liveCategories.observe(a) { r ->
         if (r is Resource.Success && !a.catsLoaded) {
             a.catsLoaded = true
-            val rows = listOf(Row("fav", a.getString(R.string.cat_fav))) + r.data.map { Row(nm(it.categoryId), nm(it.categoryName)) }
-            a.catAdapter.submitList(rows)
+            a.rawCats = r.data.map { Row(nm(it.categoryId), nm(it.categoryName)) }
+            val rows = liveRows(a); submitLiveCats(a)
             val saved = a.prefs.getString("LAST_LIVE_CAT", null)
-            selectLiveCat(a, rows.firstOrNull { it.id == saved }?.id ?: rows.getOrNull(1)?.id ?: "fav")
+            val first = rows.firstOrNull { it.id != "fav" && it.id != NEWG && it.id != PROT && !it.id.startsWith("g:") }
+            selectLiveCat(a, rows.firstOrNull { it.id == saved }?.id ?: first?.id ?: "fav")
         } else if (r is Resource.Error) liveError(a, r.message)
     }
     a.vm.liveStreams.observe(a) { r -> if (r is Resource.Success) setStreams(a, r.data) else if (r is Resource.Error) liveError(a, r.message) }
