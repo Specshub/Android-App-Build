@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x_nav_multi">Multi-view</string>
+    <string name="x_guide_row">TV guide</string>
+    <string name="x_guide_full">Full guide (all channels)</string>
+    <string name="x_guide_hint">OK on a program: play now, watch a past one, or set a reminder</string>
+    <string name="x_catchup">Catch-up (past programs)</string>
+    <string name="x_upcoming">Now and upcoming</string>
+    <string name="x_no_archive">This program is not available for replay</string>
+    <string name="x_rem_on">Reminder set (5 minutes before)</string>
+    <string name="x_rem_off">Reminder removed</string>
+    <string name="x_rem_channel">Program reminders</string>
+    <string name="x_rem_soon">starts in a few minutes</string>
+    <string name="x_rem_watch">Watch now</string>
+    <string name="x_mv_hint">Press OK to choose a channel</string>
+    <string name="x_mv_pick">Choose a channel</string>
+    <string name="x_mv_loading">Loading...</string>
+    <string name="x_mv_change">Change channel</string>
+    <string name="x_mv_close">Close this screen</string>
+    <string name="x_mv_l2">2 screens</string>
+    <string name="x_mv_l4">4 screens</string>
+</resources>
