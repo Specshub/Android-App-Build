@@ -12,11 +12,11 @@ import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 fun hidePlayerBars(a: PlayerActivity) { a.window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY }
 fun initializePlayer(a: PlayerActivity) {
     if (a.streamUrl.isEmpty()) { showError(a, a.getString(R.string.link_missing)); return }
-    val ds = DefaultHttpDataSource.Factory().setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36").setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(15000).setReadTimeoutMs(20000)
+    val ds = mediaDataSource(15000, 20000)
     val lc = DefaultLoadControl.Builder().setBufferDurationsMs(30000, 120000, 1500, 3000).build()
     val rf = DefaultRenderersFactory(a).setEnableDecoderFallback(true)
     val exo = ExoPlayer.Builder(a, rf).setLoadControl(lc).setMediaSourceFactory(DefaultMediaSourceFactory(ds)).build()
-    a.player = exo; a.binding.playerView.player = exo
+    a.player = exo; a.binding.playerView.player = exo; attachPlayerPrefs(exo, a.binding.playerView)
     exo.setMediaItem(MediaItem.fromUri(a.streamUrl))
     val pos = a.intent.getLongExtra("START_POS", 0L).takeIf { it > 0 } ?: a.prefs.getLong(posKey(a), 0L); if (pos > 0) exo.seekTo(pos)
     exo.prepare(); exo.playWhenReady = true
