@@ -19,6 +19,7 @@ fun setupLive(a: LiveActivity) {
     })
 }
 fun selectLiveCat(a: LiveActivity, id: String) {
+    if (id == GUIDE_ROW) { openGrid(a); return }
     if (id == NEWG) {
         askText(a, a.getString(R.string.x_grp_name), "") { n -> if (n.isNotEmpty()) { val g = CatStore.newGroup(a, n); submitLiveCats(a); selectLiveCat(a, "g:" + g.id) } }
         return
