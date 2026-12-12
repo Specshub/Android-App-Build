@@ -42,6 +42,7 @@ fun initPlayer(a: LiveActivity) {
 fun releasePlayer(a: LiveActivity) { a.handler.removeCallbacksAndMessages(null); a.b.playerView.player = null; a.player?.release(); a.player = null }
 fun startUrl(a: LiveActivity, u: String) { a.url = u; a.b.progress.visibility = View.VISIBLE; a.player?.let { it.setMediaItem(MediaItem.fromUri(u)); it.prepare(); it.playWhenReady = true } }
 fun playStream(a: LiveActivity, s: LiveStream) {
+    if (a.current != null && a.current?.streamId != s.streamId) a.prev = a.current
     a.current = s; a.altTried = false; a.retries = 0; a.prefs.edit().putInt("LAST_LIVE_ID", s.streamId).apply(); a.chAdapter.select(s.streamId.toString()); loadEpg(a, s)
     startUrl(a, a.vm.buildStreamUrl(s.streamId, liveExt(a.vm.getCredentials()?.host ?: "")))
 }
