@@ -8,6 +8,7 @@ import java.util.concurrent.TimeUnit
 object RetrofitClient {
     private const val BASE_URL = "http://localhost/"
     private val okHttpClient = OkHttpClient.Builder()
+        .dns(NetDns)
         .connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS)
         .connectionPool(ConnectionPool(5, 5, TimeUnit.MINUTES)).retryOnConnectionFailure(true)
         .addInterceptor { ch -> val rq = ch.request().newBuilder().header("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36").build(); var n = 0; var res: okhttp3.Response? = null; var err: java.io.IOException? = null
