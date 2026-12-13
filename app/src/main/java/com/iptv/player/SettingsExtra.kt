@@ -86,7 +86,19 @@ fun buildAdvancedTab(a: SettingsActivity) {
         choose(R.string.x_epg_off_label, labels, AppCfg.epgOffsetH + 12, { i -> AppCfg.epgOffsetH = i - 12; prefs.edit().putInt("EPG_OFF", i - 12).apply() }, refresh)
     }
 
+    head(R.string.x_sec_speed)
+    val zapNames = strs(R.string.x_zap_fast, R.string.x_zap_bal, R.string.x_zap_stable)
+    row(R.string.x_zap_label, { zapNames[Zap.mode(a)] }) { refresh ->
+        choose(R.string.x_zap_label, zapNames, Zap.mode(a), { i -> Zap.setMode(a, i) }, refresh)
+    }
+    row(R.string.x_zap_show, { onOff(Zap.show(a)) }) { refresh -> Zap.setShow(a, !Zap.show(a)); refresh() }
+    row(R.string.x_tun_label, { onOff(Zap.tunnel(a)) }) { refresh -> Zap.setTunnel(a, !Zap.tunnel(a)); refresh() }
+
     head(R.string.x_sec_audio)
+    val sndNames = strs(R.string.x_snd_off, R.string.x_snd_movie, R.string.x_snd_voice, R.string.x_snd_music, R.string.x_snd_bass)
+    row(R.string.x_sec_sound, { sndNames[Boost.profile(a)] }) { refresh ->
+        choose(R.string.x_sec_sound, sndNames, Boost.profile(a), { i -> Boost.setProfile(a, i) }, refresh)
+    }
     val boostNames = strs(R.string.x_boost_off, R.string.x_boost_low, R.string.x_boost_mid, R.string.x_boost_high)
     row(R.string.x_boost_label, { boostNames[Boost.level(a)] }) { refresh ->
         choose(R.string.x_boost_label, boostNames, Boost.level(a), { i -> Boost.setLevel(a, i) }, refresh)
