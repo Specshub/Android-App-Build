@@ -24,6 +24,8 @@ fun showTracks(a: PlayerActivity) {
         for (g in audio) for (i in 0 until g.length) items.add(PanelItem(label(g, i), g.isTrackSelected(i)) { pick(g, i) })
         sections.add(PanelSection(a.getString(R.string.sec_audio), items))
     }
+    val sndNames = listOf(R.string.x_snd_off, R.string.x_snd_movie, R.string.x_snd_voice, R.string.x_snd_music, R.string.x_snd_bass).map { a.getString(it) }
+    sections.add(PanelSection(a.getString(R.string.x_sec_sound), sndNames.mapIndexed { i, s -> PanelItem(s, Boost.profile(a) == i) { Boost.setProfile(a, i); Toast.makeText(a, s, Toast.LENGTH_SHORT).show() } }))
     val boostNames = listOf(R.string.x_boost_off, R.string.x_boost_low, R.string.x_boost_mid, R.string.x_boost_high).map { a.getString(it) }
     sections.add(PanelSection(a.getString(R.string.x_sec_boost), boostNames.mapIndexed { i, s -> PanelItem(s, Boost.level(a) == i) { Boost.setLevel(a, i); Toast.makeText(a, s, Toast.LENGTH_SHORT).show() } }))
     val subs = mutableListOf<PanelItem>()
