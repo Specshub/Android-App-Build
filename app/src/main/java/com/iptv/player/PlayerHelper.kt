@@ -17,6 +17,7 @@ fun initializePlayer(a: PlayerActivity) {
     val rf = Decoders.factory(a)
     val exo = ExoPlayer.Builder(a, rf).setLoadControl(lc).setMediaSourceFactory(DefaultMediaSourceFactory(androidx.media3.datasource.DefaultDataSource.Factory(a, ds))).build()
     a.player = exo; a.binding.playerView.player = exo; attachPlayerPrefs(exo, a.binding.playerView); Boost.attach(a, exo)
+    if (Zap.tunnel(a)) exo.trackSelectionParameters = exo.trackSelectionParameters.buildUpon().setTunnelingEnabled(true).build()
     exo.setMediaItem(MediaItem.fromUri(a.streamUrl))
     val pos = a.intent.getLongExtra("START_POS", 0L).takeIf { it > 0 } ?: a.prefs.getLong(posKey(a), 0L); if (pos > 0) exo.seekTo(pos)
     exo.prepare(); exo.playWhenReady = true
