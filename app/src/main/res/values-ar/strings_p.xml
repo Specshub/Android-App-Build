@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x_sec_sound">نمط الصوت</string>
+    <string name="x_snd_off">الأصلي</string>
+    <string name="x_snd_movie">سينما</string>
+    <string name="x_snd_voice">صوت واضح (حوارات)</string>
+    <string name="x_snd_music">موسيقى</string>
+    <string name="x_snd_bass">جهير عميق</string>
+    <string name="x_sec_speed">السرعة والصورة</string>
+    <string name="x_zap_label">تبديل القنوات</string>
+    <string name="x_zap_fast">الأسرع</string>
+    <string name="x_zap_bal">متوازن</string>
+    <string name="x_zap_stable">ثابت (تخزين أكثر)</string>
+    <string name="x_zap_show">إظهار زمن تبديل القناة</string>
+    <string name="x_zap_time">القناة جاهزة خلال %1$s ث</string>
+    <string name="x_tun_label">التشغيل النفقي (4K / HDR، متقدم)</string>
+</resources>
