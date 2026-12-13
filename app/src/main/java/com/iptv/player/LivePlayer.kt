@@ -40,7 +40,7 @@ fun initPlayer(a: LiveActivity) {
     })
     applyVideoMode(a)
     a.player = exo; a.b.playerView.player = exo; attachPlayerPrefs(exo, a.b.playerView); Boost.attach(a, exo)
-    if (Zap.tunnel(a)) exo.trackSelectionParameters = exo.trackSelectionParameters.buildUpon().setTunnelingEnabled(true).build()
+    if (Zap.tunnel(a)) (exo.trackSelector as? androidx.media3.exoplayer.trackselection.DefaultTrackSelector)?.let { it.parameters = it.buildUponParameters().setTunnelingEnabled(true).build() }
 }
 fun releasePlayer(a: LiveActivity) { a.handler.removeCallbacksAndMessages(null); a.b.playerView.player = null; a.player?.release(); a.player = null }
 fun startUrl(a: LiveActivity, u: String) { Zap.start(); a.url = u; a.b.progress.visibility = View.VISIBLE; a.player?.let { it.setMediaItem(MediaItem.fromUri(u)); it.prepare(); it.playWhenReady = true } }
